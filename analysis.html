@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoreLens | Your Inspirations</title>
+    <link rel="stylesheet" href="analysis.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="analysis-layout">
+        <div class="saved-section">
+            <header class="section-header">
+                <h1>Saved Inspirations</h1>
+                <p>Instagramの保存済みから抽出したスポット</p>
+            </header>
+            
+            <div id="regions-container">
+                </div>
+
+            <button class="next-btn" id="nextButton">Nothing Selected, Continue Anyway</button>
+        </div>
+
+        <div class="ai-section" style="overflow-y: auto; height: 100vh;">
+            <div class="sticky-container">
+                <section class="analysis-card">
+                    <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Your Travel Lens</h2>
+                    <p class="sub-text">AIが分析したあなたの旅の傾向</p>
+                    <div id="analysis-bars">
+                        </div>
+                </section>
+
+                <section class="recommend-section">
+                    <h2>AI Recommendations</h2>
+                    <div id="recommendations-container">
+                        <div class="recommend-card">
+                            <span class="rec-tag">Culture</span>
+                            <h4>Kanazawa</h4>
+                            <p>歴史と静寂を楽しむ旅</p>
+                        </div>
+                        <div class="recommend-card">
+                            <span class="rec-tag">Aesthetic</span>
+                            <h4>Kamakura</h4>
+                            <p>海辺のカフェと古都散策</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="profiles.js"></script>
+    <script src="analysis.js"></script>
+</body>
+</html>

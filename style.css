@@ -1,0 +1,337 @@
+/* --- 全体の基本設定 --- */
+/* --- 全体の基本設定 --- */
+/* --- 全体の基本設定 --- */
+/* --- 全体の基本設定 --- */
+body {
+    margin: 0;
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
+    background-color: #f0f2f5;
+    color: #1c1e21;
+}
+
+/* --- 最初のページの3カラムレイアウト --- */
+.three-column-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 25px;
+    padding: 30px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.column {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    min-height: 600px;
+}
+
+/* Saved Regions 階段サイズデザイン */
+.region-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.region-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); }
+.region-name {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    color: white; font-size: 1.8rem; font-weight: bold; text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+.rank-1 { height: 280px; }
+.rank-2 { height: 200px; }
+.rank-3 { height: 150px; }
+.rank-other { height: 120px; }
+
+/* --- 分析バーのデザイン --- */
+.bar-container { margin-bottom: 15px; }
+.bar-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+.bar-bg { background: #e4e6eb; height: 10px; border-radius: 5px; overflow: hidden; }
+.bar-fill { background: #1a73e8; height: 100%; border-radius: 5px; }
+
+/* --- プラン画面（横スクロール）の設定 --- */
+/* --- ここを書き換える：縦スクロール監視を有効にする --- */
+.gemini-scroll-container {
+    display: flex;
+    flex-direction: column; /* 縦並びに変更 */
+    overflow-y: auto !important; /* 縦スクロールを有効に */
+    overflow-x: hidden; /* 横は止める */
+    scroll-snap-type: y mandatory; /* 縦にピタッと止まる設定 */
+    gap: 50px; /* カード同士の隙間を広げて、監視しやすくする */
+    padding: 20px;
+    flex-grow: 1;
+    scrollbar-width: none; /* スクロールバーを隠す */
+    height: 100%; /* 高さを固定してスクロールを発生させる */
+}
+
+/* カード自体の横幅を調整 */
+.itinerary-full-card {
+    flex: 0 0 auto; /* 縦並びなので flex-basis は不要 */
+    width: 100%; /* 横幅いっぱい */
+    scroll-snap-align: start; /* スクロールした時に上端で止まる */
+    margin-bottom: 20px;
+}
+
+
+.plan-info { padding: 24px; background: #fff; border-bottom: 1px solid #f0f2f5; }
+.plan-header { font-weight: bold; color: #1a73e8; font-size: 0.85rem; }
+.plan-price { font-size: 2.2rem; font-weight: 800; margin: 5px 0; }
+
+.itinerary-content { flex-grow: 1; overflow-y: auto; padding: 20px; background-color: #fafafb; }
+.itinerary-card { margin-bottom: 25px; padding: 15px; background: white; border-radius: 16px; border: 1px solid #eee; }
+.time-badge { background: #1c1e21; color: white; padding: 4px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; display: inline-block; margin-bottom: 10px;}
+
+.back-btn { padding: 10px 20px; border: none; background: #e4e6eb; border-radius: 20px; cursor: pointer; font-weight: bold; }
+#map { z-index: 1; }
+/* --- 3カラム均等レイアウトと予算スライダーの追加 --- */
+.three-column-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* これで3つが同じ大きさになります */
+    gap: 20px;
+    padding: 30px;
+}
+
+.budget-presets .small-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.2s;
+}
+
+.budget-presets .small-btn:hover {
+    background: #f0f7ff;
+    border-color: #1a73e8;
+    color: #1a73e8;
+}
+
+input[type="range"] {
+    accent-color: #1a73e8; /* 数直線のツマミの色を青に */
+}
+/* --- 3列レイアウトを均等に復活させる --- */
+/* style.css の全体、または三カラムの部分を以下に差し替え */
+/* 3カラムを同じ幅に */
+.three-column-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+    padding: 30px;
+}
+
+/* 左列：写真の設定 */
+.region-card {
+    position: relative; border-radius: 20px; overflow: hidden; margin-bottom: 15px; cursor: pointer;
+}
+.region-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); }
+.region-name {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    color: white; font-size: 1.6rem; font-weight: bold; text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+/* サイズの階段付け */
+.rank-1 { height: 280px; }
+.rank-2 { height: 200px; }
+.rank-3 { height: 150px; }
+.rank-other { height: 110px; }
+
+/* 中列：横グラフ（バー）の設定 */
+.bar-container { margin-bottom: 15px; }
+.bar-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: bold; font-size: 0.85rem; }
+.bar-bg { background: #eee; height: 12px; border-radius: 6px; overflow: hidden; }
+.bar-fill { background: #1a73e8; height: 100%; transition: width 0.8s ease-in-out; }
+.column {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 共通パーツの修正（見えづらさを解消） */
+.form-group { margin-bottom: 25px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+input[type="text"], input[type="date"] {
+    width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 12px; font-size: 1rem; box-sizing: border-box;
+}
+
+/* 予算ボタン */
+.small-btn {
+    flex: 1; padding: 10px; border: 1px solid #ddd; background: white; border-radius: 10px; cursor: pointer; transition: 0.2s;
+}
+.small-btn:hover { background: #f0f7ff; border-color: #1a73e8; color: #1a73e8; }
+
+/* 画像カード（左列） */
+.region-card { position: relative; border-radius: 20px; overflow: hidden; margin-bottom: 15px; cursor: pointer; }
+.region-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); }
+.region-name { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1.6rem; font-weight: bold; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+.rank-1 { height: 260px; }
+.rank-2 { height: 180px; }
+.rank-3 { height: 140px; }
+
+/* 分析バー（中列） */
+.bar-container { margin-bottom: 15px; }
+.bar-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.9rem; font-weight: bold; }
+.bar-bg { background: #e4e6eb; height: 10px; border-radius: 5px; overflow: hidden; }
+.bar-fill { background: #1a73e8; height: 100%; transition: width 0.5s ease; }
+
+/* 中列の分析ボックスを「提案カード」っぽくする */
+.analysis-box {
+    border: 2px solid #eef2f6;
+    transition: all 0.3s;
+}
+
+/* AIのアイコンなどを光らせる演出（任意） */
+.fa-sparkles {
+    color: #ffb300;
+    margin-right: 8px;
+}
+
+.small-btn {
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 12px;
+    transition: 0.2s;
+}
+/* プラン画面専用レイアウト */
+.plan-layout {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* マップ（7割） */
+#map-container {
+    flex: 6;
+    height: 100%;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+/* サイドバー（3割） */
+#sidebar-container {
+    flex: 4;
+    height: 100%;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+    border-left: 1px solid #ddd;
+}
+
+/* 【重要】拡大時のスタイル */
+.plan-layout .expanded {
+    flex: 10; /* ほぼ全画面にする */
+    z-index: 100;
+}
+
+.expand-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    pointer-events: none;
+}
+/* タイムライン全体のラッパー */
+/* タイムライン全体のラッパー */
+.itinerary-wrapper {
+    padding-left: 10px;
+}
+
+/* 観光場所：白いカード（岡田さんのデザインを統合して整理） */
+.spot-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #ffe0b2; /* 暖色枠に統合 */
+    margin-bottom: 15px; 
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+/* ヘッダー：配置と余白 */
+.spot-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.spot-header h4 { 
+    margin: 0; 
+    flex-grow: 1; 
+    font-size: 1.05rem; 
+}
+
+/* タイムバッジ */
+.time-badge {
+    background: #444; 
+    color: white; 
+    padding: 3px 8px; 
+    border-radius: 5px; 
+    font-size: 0.75rem;
+}
+
+/* --- 詳細部分（1, 2枚目もきれいに表示するための設定） --- */
+.spot-detail {
+    display: block !important;
+    max-height: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-size: 0.9rem;
+    color: #4b4f56;
+    line-height: 1.6;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #ffe0b2;
+}
+
+/* 不要な active 関連の干渉を無効化 */
+.spot-card.active { border-color: #ff7043; background: #fffbf0; }
+.arrow { display: none; }
+
+/* 移動ステップ・コネクター（暖色のグラデーション線を維持） */
+.travel-connector {
+    position: relative;
+    padding: 10px 0 10px 40px;
+}
+
+.warm-line {
+    position: absolute;
+    left: 20px;
+    top: -10px;
+    bottom: -10px;
+    width: 3px;
+    background: linear-gradient(to bottom, #ffccbc, #ff7043, #ffccbc);
+    border-radius: 3px;
+}
+
+.travel-info {
+    font-size: 0.8rem;
+    color: #e64a19; /* 濃い暖色 */
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 説明文（もし JS でクラス名が spot-desc の場合用） */
+.spot-desc {
+    font-size: 0.9rem;
+    color: #4b4f56;
+    line-height: 1.5;
+}

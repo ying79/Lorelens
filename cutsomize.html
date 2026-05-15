@@ -1,0 +1,184 @@
+<<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoreLens | Customize Your Trip</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        .card {
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            border-radius: 35px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            margin-top: 0; 
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .form-group { margin-bottom: 35px; }
+        label { 
+            display: block; 
+            margin-bottom: 12px; 
+            font-weight: bold;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            border-radius: 18px;
+            border: 2px solid #eee;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #ff1472;
+        }
+        .budget-ui {
+            display: flex; 
+            flex-direction: column;
+            gap: 10px;
+        }
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #budgetText {
+            font-weight: bold; 
+            font-size: 1.4rem; 
+            color: #ff1472; 
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: #ff1472;
+            cursor: pointer;
+        }
+        .next-btn {
+            width: 100%;
+            padding: 22px;
+            border: none;
+            border-radius: 20px;
+            background: #111;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+        .next-btn:active {
+            transform: scale(0.98);
+        }
+        .next-btn:hover {
+            background: #222;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Customize Your Trip</h1>
+    
+    <div class="form-group">
+        <label for="destination">Where to go?</label>
+        <input type="text" id="destination" list="prefectures" placeholder="例: 京都府、鳥取県..." autocomplete="off">
+        <datalist id="prefectures">
+    <option value="北海道"></option><option value="青森県"></option><option value="岩手県"></option>
+    <option value="宮城県"></option><option value="秋田県"></option><option value="山形県"></option>
+    <option value="福島県"></option><option value="茨城県"></option><option value="栃木県"></option>
+    <option value="群馬県"></option><option value="埼玉県"></option><option value="千葉県"></option>
+    <option value="東京都"></option><option value="神奈川県"></option><option value="新潟県"></option>
+    <option value="富山県"></option><option value="石川県"></option><option value="福井県"></option>
+    <option value="山梨県"></option><option value="長野県"></option><option value="岐阜県"></option>
+    <option value="静岡県"></option><option value="愛知県"></option><option value="三重県"></option>
+    <option value="滋賀県"></option><option value="京都府"></option><option value="大阪府"></option>
+    <option value="兵庫県"></option><option value="奈良県"></option><option value="和歌山県"></option>
+    <option value="鳥取県"></option><option value="島根県"></option><option value="岡山県"></option>
+    <option value="広島県"></option><option value="山口県"></option><option value="徳島県"></option>
+    <option value="香川県"></option><option value="愛媛県"></option><option value="高知県"></option>
+    <option value="福岡県"></option><option value="佐賀県"></option><option value="長崎県"></option>
+    <option value="熊本県"></option><option value="大分県"></option><option value="宮崎県"></option>
+    <option value="鹿児島県"></option><option value="沖縄県"></option>
+</datalist>
+    </div>
+
+    <div class="form-group">
+        <div class="slider-header">
+            <label>Budget</label>
+            <span id="budgetText">¥30,000</span>
+        </div>
+        <div class="budget-ui">
+            <input type="range" id="budgetSlider" min="5000" max="100000" step="1000" value="30000">
+        </div>
+    </div>
+
+    <button class="next-btn" id="generateBtn">Generate My Plan</button>
+</div>
+
+<script>
+    window.onload = function() {
+        const slider = document.getElementById("budgetSlider");
+        const text = document.getElementById("budgetText");
+        const generateBtn = document.getElementById("generateBtn");
+        const destinationInput = document.getElementById("destination");
+
+        // 1. スライダーの数値をリアルタイムに表示更新
+        slider.addEventListener("input", () => {
+            const formattedValue = Number(slider.value).toLocaleString();
+            text.innerText = "¥" + formattedValue;
+        });
+
+        // 2. 「Generate My Plan」ボタンが押された時の処理
+        generateBtn.addEventListener("click", () => {
+            const destination = destinationInput.value.trim();
+            const budget = slider.value;
+
+            // バリデーション：目的地が空なら進ませない
+            if (!destination) {
+                alert("目的地を入力してください（例：京都府）");
+                return;
+            }
+
+            // カスタマイズ設定をlocalStorageに保存
+            const customizeData = {
+                destination: destination,
+                budget: budget
+            };
+            localStorage.setItem("customizeData", JSON.stringify(customizeData));
+            
+            // 視覚的なフィードバック
+            generateBtn.innerText = "Analyzing Your Lens...";
+            generateBtn.style.background = "#ff1472";
+            
+            // 0.8秒後に4枚目の「plan.html」へ移動
+            setTimeout(() => {
+                window.location.href = "plan.html";
+            }, 800);
+        });
+
+        // (デバッグ用) 前のページで選択したスポットが保存されているか確認
+        const savedSpots = localStorage.getItem('loreLens_selected_spots');
+        if (savedSpots) {
+            console.log("Selected spots from previous page:", JSON.parse(savedSpots));
+        }
+    };
+</script>
+
+</body>
+</html>
